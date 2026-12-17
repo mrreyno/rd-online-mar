@@ -1,190 +1,118 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NLP Online MAR</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLP Accomplishment Portal</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f9;
-  margin: 0;
-  padding: 25px;
-  color: #222;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-}
-
-h1 {
-  color: #173b68;
-  font-size: 26px;
-}
-
-h2 {
-  font-size: 19px;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 10px;
-  margin-top: 30px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.field {
-  margin-bottom: 15px;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 7px;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  box-sizing: border-box;
-}
-
-button {
-  background: #173b68;
-  color: white;
-  padding: 12px 25px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-@media(max-width:700px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
+:root{--navy:#173b68;--blue:#245b91;--bg:#f3f6fa;--line:#dce3ec;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,sans-serif;color:#1e293b}
+header{background:var(--navy);color:white;padding:24px 18px}
+.header-inner,.wrap{max-width:1000px;margin:auto}
+.kicker{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;opacity:.85}
+h1{font-size:25px;margin:8px 0 4px}.subtitle{opacity:.9}
+.wrap{padding:24px 16px 50px}
+.notice{background:#fff8e6;border:1px solid #f1d48a;border-radius:9px;padding:13px 15px;margin-bottom:18px;font-size:13px;line-height:1.5}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 2px 8px #0f172a08}
+h2{font-size:17px;color:var(--navy);margin:0 0 17px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:7px}
+input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white}
+input:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+small{display:block;color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{border:0;border-radius:7px;padding:12px 20px;font-weight:700;cursor:pointer}
+.primary{background:var(--navy);color:white}.secondary{background:#e8eef5;color:var(--navy)}
+#status{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:17px}h1{font-size:21px}}
 </style>
 </head>
-
 <body>
-<div class="container">
-
-<h1>Reference Division Accomplishment Report 2026</h1>
-
-<form>
-
-<h2>Reporting Period</h2>
-
+<header><div class="header-inner">
+<div class="kicker">National Library of the Philippines</div>
+<h1>Accomplishment Form</h1>
+<div class="subtitle">Daily Accomplishment Reporting</div>
+</div></header>
+<main class="wrap">
+<div class="notice"><strong>Reminders</strong><br>
+• If left blank, it will be considered as 0.<br>
+• To change data for a specific date, submit the same date again. The latest input will be treated as the updated entry.<br>
+• Use your official NLP employee email address as your user ID.
+</div>
+<form id="marForm">
+<section class="card">
+<h2>Employee Information</h2>
 <div class="grid">
-  <div class="field">
-    <label>YEAR *</label>
-    <input type="number" name="year" value="2026" required>
-  </div>
-
-  <div class="field">
-    <label>Month *</label>
-    <select name="month" required>
-      <option value="">Select Month</option>
-      <option>January</option>
-      <option>February</option>
-      <option>March</option>
-      <option>April</option>
-      <option>May</option>
-      <option>June</option>
-      <option>July</option>
-      <option>August</option>
-      <option>September</option>
-      <option>October</option>
-      <option>November</option>
-      <option>December</option>
-    </select>
-  </div>
+<div class="field"><label for="email">Official NLP Email Address *</label><input id="email" name="email" type="email" placeholder="name@nlp.gov.ph" required></div>
+<div class="field"><label for="date">Date *</label><input id="date" name="date" type="date" required></div>
 </div>
-
-<h2>DAILY LIBRARY USERS SERVED</h2>
-
-<strong>Onsite Clients</strong>
-
-<div class="grid">
-  <div class="field">
-    <label>Reading room clients</label>
-    <input type="number" min="0" name="reading_room">
-  </div>
-
-  <div class="field">
-    <label>Tour participants</label>
-    <input type="number" min="0" name="tour">
-  </div>
-
-  <div class="field">
-    <label>Cultural Activities participants</label>
-    <input type="number" min="0" name="onsite_cultural">
-  </div>
+</section>
+<section class="card">
+<h2>Daily Library Users Served</h2>
+<div class="grid" id="metrics"></div>
+</section>
+<section class="card">
+<h2>Other Accomplishments</h2>
+<div class="grid" id="otherMetrics"></div>
+</section>
+<section class="card">
+<div class="actions">
+<button class="primary" type="submit">Submit Accomplishment</button>
+<button class="secondary" type="reset">Clear Form</button>
 </div>
-
-<br>
-<strong>OFFSITE CLIENTS</strong>
-
-<div class="grid">
-  <div class="field">
-    <label>Emails</label>
-    <input type="number" min="0" name="emails">
-  </div>
-
-  <div class="field">
-    <label>Messenger</label>
-    <input type="number" min="0" name="messenger">
-  </div>
-
-  <div class="field">
-    <label>Phone inquiries</label>
-    <input type="number" min="0" name="phone">
-  </div>
-
-  <div class="field">
-    <label>Social media page viewers</label>
-    <input type="number" min="0" name="social_media">
-  </div>
-
-  <div class="field">
-    <label>Cultural Activities Participants</label>
-    <input type="number" min="0" name="offsite_cultural">
-  </div>
-
-  <div class="field">
-    <label>OLA</label>
-    <input type="number" min="0" name="ola">
-  </div>
-
-  <div class="field">
-    <label>Eresources</label>
-    <input type="number" min="0" name="eresources">
-  </div>
-</div>
-
-<h2>Monitoring Tools</h2>
-
-<div class="field">
-  <label>Monitoring tools</label>
-  <textarea name="monitoring_tools"
-    placeholder="Provide link(s) of your monitoring tools and share it to pmtsec@nlp.gov.ph"></textarea>
-</div>
-
-<button type="button" onclick="alert('Prototype only. Submission storage will be configured next.')">
-  Submit Report
-</button>
-
+<div id="status" role="status">Prototype only: connect the Google Apps Script endpoint before accepting official submissions.</div>
+</section>
 </form>
-</div>
+<footer>National Library of the Philippines • Accomplishment Reporting</footer>
+</main>
+<script>
+const fields = [
+["reading_room_clients","READING ROOM CLIENTS"],
+["tour_participants","TOUR PARTICIPANTS"],
+["cultural_activities_participants","CULTURAL ACTIVITIES PARTICIPANTS"],
+["emails","EMAILS"],["messenger","MESSENGER"],["phone_inquiries","PHONE INQUIRIES"],
+["social_media_page_viewers","SOCIAL MEDIA PAGE VIEWERS"],
+["offsite_cultural_activities_participants","OFFSITE - CULTURAL ACTIVITIES PARTICIPANTS"],
+["ola","OLA"],["eresources","ERESOURCES"]
+];
+const other = [
+["technical_assistance_provided","NUMBER OF TECHNICAL ASSISTANCE PROVIDED"],
+["communication_received","NUMBER OF COMMUNICATION RECEIVED"],
+["communication_acted_upon","NUMBER OF COMMUNICATION ACTED UPON"]
+];
+function addFields(target, list){
+ document.getElementById(target).innerHTML=list.map(([name,label])=>
+ `<div class="field"><label for="${name}">${label}</label><input id="${name}" name="${name}" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>`
+ ).join("");
+}
+addFields("metrics",fields); addFields("otherMetrics",other);
+const form=document.getElementById("marForm");
+const status=document.getElementById("status");
+form.addEventListener("submit", async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(form).entries());
+ if(!/^[^@\s]+@nlp\.gov\.ph$/i.test(data.email)){
+   status.textContent="Please use your official @nlp.gov.ph email address."; return;
+ }
+ for(const [key,value] of Object.entries(data)){
+   if(key!=="email" && key!=="date" && value==="" ) data[key]="0";
+ }
+ const endpoint= ""; // Paste your deployed Google Apps Script Web App URL here.
+ if(!endpoint){
+   status.textContent="The form is ready for testing, but submissions are not connected yet. Follow SETUP-GUIDE.txt to connect Google Sheets.";
+   return;
+ }
+ status.textContent="Submitting…";
+ try{
+   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+   const result=await response.json();
+   status.textContent=result.message || (result.success?"Submission saved.":"Submission could not be saved.");
+   if(result.success) form.reset();
+ }catch(err){
+   status.textContent="Could not confirm submission. Check the Apps Script deployment and internet connection before retrying.";
+ }
+});
+</script>
 </body>
 </html>
