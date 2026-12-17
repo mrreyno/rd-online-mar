@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP Online MAR</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+  padding: 25px;
+  color: #222;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+h1 {
+  color: #173b68;
+  font-size: 26px;
+}
+
+h2 {
+  font-size: 19px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  margin-top: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+button {
+  background: #173b68;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+@media(max-width:700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Reference Division Accomplishment Report 2026</h1>
+
+<form>
+
+<h2>Reporting Period</h2>
+
+<div class="grid">
+  <div class="field">
+    <label>YEAR *</label>
+    <input type="number" name="year" value="2026" required>
+  </div>
+
+  <div class="field">
+    <label>Month *</label>
+    <select name="month" required>
+      <option value="">Select Month</option>
+      <option>January</option>
+      <option>February</option>
+      <option>March</option>
+      <option>April</option>
+      <option>May</option>
+      <option>June</option>
+      <option>July</option>
+      <option>August</option>
+      <option>September</option>
+      <option>October</option>
+      <option>November</option>
+      <option>December</option>
+    </select>
+  </div>
+</div>
+
+<h2>DAILY LIBRARY USERS SERVED</h2>
+
+<strong>Onsite Clients</strong>
+
+<div class="grid">
+  <div class="field">
+    <label>Reading room clients</label>
+    <input type="number" min="0" name="reading_room">
+  </div>
+
+  <div class="field">
+    <label>Tour participants</label>
+    <input type="number" min="0" name="tour">
+  </div>
+
+  <div class="field">
+    <label>Cultural Activities participants</label>
+    <input type="number" min="0" name="onsite_cultural">
+  </div>
+</div>
+
+<br>
+<strong>OFFSITE CLIENTS</strong>
+
+<div class="grid">
+  <div class="field">
+    <label>Emails</label>
+    <input type="number" min="0" name="emails">
+  </div>
+
+  <div class="field">
+    <label>Messenger</label>
+    <input type="number" min="0" name="messenger">
+  </div>
+
+  <div class="field">
+    <label>Phone inquiries</label>
+    <input type="number" min="0" name="phone">
+  </div>
+
+  <div class="field">
+    <label>Social media page viewers</label>
+    <input type="number" min="0" name="social_media">
+  </div>
+
+  <div class="field">
+    <label>Cultural Activities Participants</label>
+    <input type="number" min="0" name="offsite_cultural">
+  </div>
+
+  <div class="field">
+    <label>OLA</label>
+    <input type="number" min="0" name="ola">
+  </div>
+
+  <div class="field">
+    <label>Eresources</label>
+    <input type="number" min="0" name="eresources">
+  </div>
+</div>
+
+<h2>Monitoring Tools</h2>
+
+<div class="field">
+  <label>Monitoring tools</label>
+  <textarea name="monitoring_tools"
+    placeholder="Provide link(s) of your monitoring tools and share it to pmtsec@nlp.gov.ph"></textarea>
+</div>
+
+<button type="button" onclick="alert('Prototype only. Submission storage will be configured next.')">
+  Submit Report
+</button>
+
+</form>
+</div>
+</body>
+</html>
